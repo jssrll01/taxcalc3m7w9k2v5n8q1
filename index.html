@@ -1,10 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#2563eb" />
-<meta name="description" content="TaxCalc: VAT, discounts, income tax and percent calculator." />
+<meta name="description" content="TaxCalc: VAT, discounts, income tax and money tools." />
+<meta name="format-detection" content="telephone=no" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="/icon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script>try{var s=JSON.parse(localStorage.getItem('tc-set')||'{}');var d=s.theme==='dark'||((!s.theme||s.theme==='auto')&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.dark=d?'1':'0';document.documentElement.dataset.accent=s.accent||'blue';}catch(e){}</script>
 <title>TaxCalc</title></head>
 <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
