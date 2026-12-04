@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Field, Seg, Quick, Hero, Rows, Actions } from '../components/ui';
 import { price } from '../lib/calc';
-import { num, pct, SYM } from '../lib/format';
+import { num, pct } from '../lib/format';
 import { useApp, usePersist } from '../lib/store.jsx';
 
 const init = { amount: '', qty: '1', disc: 'none', d1: '', d2: '', tip: '', people: '1' };
@@ -12,7 +12,7 @@ export default function Price() {
   const [s, setS] = useState(init);
   const up = (k) => (e) => setS({ ...s, [k]: e.target.value });
   const q = Math.max(1, num(s.qty));
-  const sym = SYM[set.cur] || '';
+  const sym = '₱';
   const r = price({ amount: num(s.amount), qty: q, vatMode: vat.mode, vatRate: num(vat.rate), disc: s.disc, d1: num(s.d1), d2: num(s.d2), tip: num(s.tip), people: num(s.people), round: set.round });
   const rows = [
     ['Price before VAT', fmt(r.base)],

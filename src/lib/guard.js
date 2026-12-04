@@ -1,15 +1,13 @@
 const stop = (e) => { e.preventDefault(); return false; };
 const editing = (t) => !!(t && t.closest && t.closest('input,textarea,select'));
 export function guard() {
-  const o = { passive: false };
   document.addEventListener('contextmenu', stop);
   document.addEventListener('dragstart', stop);
   document.addEventListener('selectstart', (e) => { if (!editing(e.target)) e.preventDefault(); });
   document.addEventListener('copy', (e) => { if (!editing(e.target)) e.preventDefault(); });
   document.addEventListener('cut', (e) => { if (!editing(e.target)) e.preventDefault(); });
-  ['gesturestart', 'gesturechange', 'gestureend'].forEach((n) => document.addEventListener(n, stop, o));
-  document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, o);
-  document.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, o);
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach((n) => document.addEventListener(n, stop, { passive: false }));
+  document.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
   document.addEventListener('keydown', (e) => {
     const k = (e.key || '').toLowerCase();
     const c = e.ctrlKey || e.metaKey;
